@@ -1,0 +1,100 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.95);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 12px 12px 12px;
+}
+
+#drag-handle {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+  cursor: grab;
+}
+
+#drag-handle:hover {
+  opacity: 1;
+}
+
+#drag-handle:active,
+#drag-handle.dragging {
+  cursor: grabbing;
+}
+
+.drag-icon {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+#analyze-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  -webkit-app-region: no-drag;
+  width: 100%;
+}
+
+#analyze-btn:hover {
+  opacity: 0.9;
+}
+
+#analyze-btn:active {
+  transform: scale(0.98);
+}
+
+#analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#stop-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  -webkit-app-region: no-drag;
+  width: 100%;
+}
+
+#stop-btn:hover {
+  background: #dc2626;
+}
+
+#stop-btn:active {
+  transform: scale(0.98);
+}
+
+#stop-btn:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+}

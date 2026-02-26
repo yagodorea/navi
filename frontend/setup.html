@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' http://localhost:* https://localhost:*">
+  <title>Navi - Setup</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div class="drag-region">
+    <button type="button" id="manage-orgs-btn" class="titlebar-btn orgs-btn" title="Manage Organizations">🏢</button>
+    <button type="button" id="manage-users-btn" class="titlebar-btn users-btn" title="Manage Users">👥</button>
+    <button type="button" id="settings-btn" class="settings-btn" title="API Key Settings">⚙️</button>
+  </div>
+  <div class="container">
+    <h1>Navi</h1>
+
+    <div class="form-group">
+      <label for="context-file">Context File (TXT, or MD)</label>
+      <div class="file-input-wrapper">
+        <button type="button" id="choose-file-btn" class="secondary">Choose File</button>
+        <span id="file-name" class="file-name">No file selected</span>
+      </div>
+    </div>
+
+    <button id="upload-btn" disabled>Upload & Analyze</button>
+
+    <p id="status" class="info"></p>
+  </div>
+
+  <!-- API Key Modal -->
+  <div id="api-key-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button type="button" id="close-modal" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="server-url">Server URL</label>
+          <input type="text" id="server-url" placeholder="http://localhost:8000">
+        </div>
+        <div class="form-group">
+          <label for="api-key">API Key</label>
+          <div class="api-key-wrapper">
+            <input type="password" id="api-key" placeholder="sk-your-api-key-here">
+            <button type="button" id="toggle-api-key" class="icon-btn" title="Show/Hide API Key">👁</button>
+          </div>
+          <button type="button" id="validate-api-key" class="secondary" style="margin-top: 8px; width: 100%;">Validate API Key</button>
+          <p id="validation-status" class="validation-status"></p>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-group">
+          <label for="system-prompt-file">Custom System Prompt</label>
+          <div class="file-input-wrapper">
+            <button type="button" id="choose-system-prompt-btn" class="secondary">Choose File</button>
+            <span id="system-prompt-file-name" class="file-name">No file selected</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="analysis-model">Analysis Model</label>
+          <input type="text" id="analysis-model" placeholder="gemini-2.5-flash-lite">
+        </div>
+        <div class="form-group">
+          <label for="analysis-mode">Analysis Mode</label>
+          <select id="analysis-mode">
+            <option value="standard">Standard</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="analysis-cadence">Analysis Interval (sec)</label>
+            <input type="number" id="analysis-cadence" value="20" min="1">
+          </div>
+          <div class="form-group">
+            <label for="utterances-between">Utterances Between</label>
+            <input type="number" id="utterances-between" value="8" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="context-utterances">Context Window (utterances)</label>
+          <input type="number" id="context-utterances" value="30" min="1">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="save-api-key" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>

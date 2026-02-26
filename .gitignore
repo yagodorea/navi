@@ -1,0 +1,35 @@
+# Environment variables
+.env
+!.env.example
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Logs
+*.log
+*.log.*
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# Python virtual environment
+backend/venv/
+backend/bin/
+backend/lib/
+backend/include/
+
+# Runtime output (transcripts, logs, summaries)
+backend/output/
+output/
+
+# Node.js
+frontend/node_modules/
+
+localdocs

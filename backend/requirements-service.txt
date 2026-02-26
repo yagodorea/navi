@@ -1,0 +1,31 @@
+# Service mode dependencies (no on-device ML)
+# This reduces Docker image from ~1.2GB to ~300MB
+
+# Core dependencies
+numpy>=1.24.0
+
+# Deepgram transcription (cloud)
+deepgram-sdk>=5.0.0
+
+# LLM Analysis
+google-genai>=1.0.0
+tenacity>=8.2.0
+
+# Audio processing (for format handling, not capture)
+soundfile>=0.12.1
+
+# Configuration
+pyyaml>=6.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# Utilities
+colorama>=0.4.6
+python-dateutil>=2.8.2
+
+# Service mode (FastAPI server)
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+supabase>=2.0.0  # Supabase Python client (PostgreSQL)
+python-multipart>=0.0.6
+PyJWT>=2.8.0  # JWT token encoding/decoding

@@ -1,0 +1,42 @@
+COMPANY CONTEXT:
+- Company Name: <insert company name>
+- Domain: <insert company domain, e.g. Enterprise SaaS, B2B productivity tools>
+- Scale: <insert company stage and size, e.g. Series B, 150 employees>
+- Tech Stack: <insert main technologies used, e.g. Python, React, PostgreSQL, AWS>
+
+TEAM CONTEXT:
+- Team: <insert team name, e.g. Backend Engineering>
+- Culture: <describe team culture, e.g. Fast-paced, collaborative, focus on quality>
+- Values: <list team values, e.g. Customer-first, technical excellence, ownership>
+- Team Size: <insert current and target team size, e.g. 8 engineers, looking to grow to 12>
+
+ROLE CONTEXT:
+- Position: <insert position title, e.g. Senior Backend Engineer>
+- Experience: <insert required experience, e.g. 5+ years backend development>
+- Skills Required:
+  - <insert required skill 1>
+  - <insert required skill 2>
+  - <insert required skill 3>
+  - <insert required skill 4>
+  - <insert required skill 5>
+- Nice to Have:
+  - <insert nice-to-have skill 1>
+  - <insert nice-to-have skill 2>
+  - <insert nice-to-have skill 3>
+
+CANDIDATE CONTEXT:
+- Name: <insert candidate name>
+- Current Role: <insert current role and company>
+- Experience: <insert years of experience>
+- Key Skills (from Resume):
+  - <insert skill 1>
+  - <insert skill 2>
+  - <insert skill 3>
+  - <insert skill 4>
+  - <insert skill 5>
+- Notable Projects:
+  - <describe notable project 1>
+  - <describe notable project 2>
+  - <describe notable project 3>
+- Education: <insert education background>
+- Interests: <insert relevant interests>

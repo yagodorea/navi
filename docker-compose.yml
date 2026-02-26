@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    image: navi
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: navi
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Supabase configuration
+      # For local development: use `supabase start` in backend/ directory
+      # For production: use Supabase Cloud URL and keys
+      - SUPABASE_URL=${SUPABASE_URL:-http://host.docker.internal:54321}
+      - SUPABASE_KEY=${SUPABASE_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+    volumes:
+      - ./backend/output:/app/output
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+# For local development, run `supabase start` in the backend/ directory
+# This provides:
+#   - PostgreSQL on localhost:54322
+#   - Supabase API on localhost:54321
+#   - Studio on localhost:54323
+#
+# For production, use Supabase Cloud:
+#   1. Create a project at https://supabase.com
+#   2. Run migrations: supabase db push
+#   3. Set SUPABASE_URL and SUPABASE_KEY in .env

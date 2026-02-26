@@ -1,0 +1,181 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.drag-region {
+  height: 38px;
+  -webkit-app-region: drag;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.container {
+  padding: 60px 40px 40px;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #ffffff;
+}
+
+.section {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.section h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section .content {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Starter Questions - Blue */
+.starter-questions h2 {
+  color: #4da6ff;
+}
+
+.starter-questions .question-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.starter-questions .question-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.starter-questions .question {
+  color: #4da6ff;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.starter-questions .expected-answer {
+  color: #a0a0a0;
+  font-size: 13px;
+}
+
+.starter-questions .expected-label {
+  color: #666;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Listen For - Green */
+.listen-for h2 {
+  color: #4ade80;
+}
+
+.listen-for ul {
+  list-style: none;
+}
+
+.listen-for li {
+  color: #4ade80;
+  margin-bottom: 8px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.listen-for li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #4ade80;
+}
+
+/* Notes - Yellow */
+.notes h2 {
+  color: #fbbf24;
+}
+
+.notes p {
+  color: #fcd34d;
+}
+
+/* Form elements */
+.form-group {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #a0a0a0;
+}
+
+select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #0f0f1a;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+select:focus {
+  border-color: #667eea;
+}
+
+select option {
+  background: #0f0f1a;
+  color: #ffffff;
+}
+
+button {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  color: #000000;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>Navi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Topics: upper left, blue -->
+  <div id="topics" class="panel topics"></div>
+
+  <!-- Signals: upper right -->
+  <div id="signals" class="panel signals"></div>
+
+  <!-- Suggested questions: bottom left, yellow -->
+  <div id="questions" class="panel questions"></div>
+
+  <!-- Transcription: bottom right -->
+  <div id="overlay-text" class="panel transcription"></div>
+
+  <!-- System message: bottom middle -->
+  <div id="system-message" class="panel system-message"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

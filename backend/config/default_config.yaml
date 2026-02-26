@@ -1,0 +1,129 @@
+audio:
+  device:
+    chunk_size: 1024            # Audio chunk size for streaming
+
+transcription:
+  # Engine selection: "deepgram" or "on_device"
+  engine: "deepgram"            # Set to "on_device" for local HuggingFace models
+
+  # Deepgram streaming settings (when engine="deepgram")
+  deepgram_api_key: null        # Set via DEEPGRAM_API_KEY env var or here
+  deepgram_model: "nova-2"      # Deepgram model (nova-2, nova-3, etc.)
+
+  # On-device settings (when engine="on_device")
+  on_device_model: "ibm-granite/granite-speech-3.3-2b"  # HuggingFace model ID
+                                          # Supported models:
+                                          #   Granite: ibm-granite/granite-speech-3.3-2b, ibm-granite/granite-speech-3.3-8b
+                                          #   Whisper: openai/whisper-tiny, openai/whisper-base, openai/whisper-large-v3
+  on_device_device: "mps"        # Device: "cuda", "mps", "cpu", or null for auto-detect
+  on_device_chunk_length_s: 3.0  # Process audio in chunks of this duration (seconds)
+
+  # Common settings
+  language: "en"                # Language code
+  sample_rate: 48000            # Audio sample rate (must match audio device)
+
+analysis:
+  enabled: true                # Set to true to enable LLM analysis (disabled for testing transcription)
+  provider: "gemini"            # "gemini" or "openai"
+  mode: "advanced"              # "standard" (single LLM) or "advanced" (multi-agent system)
+
+  # Advanced mode settings (only used when mode="advanced")
+  advanced:
+    # Per-agent enable flags
+    topic_analyzer: true
+    signal_detector: true
+    inconsistency_detector: true
+    question_suggester: true
+
+    # Per-agent cadences (seconds between runs)
+    topic_analyzer_cadence_seconds: 120.0       # 2 minutes
+    signal_detector_cadence_seconds: 20.0
+    inconsistency_detector_cadence_seconds: 40.0
+    question_suggester_cadence_seconds: 60.0    # 1 minute
+
+    # Per-agent context sizes (number of utterances to send)
+    topic_analyzer_context_size: 15
+    signal_detector_context_size: 10
+    inconsistency_detector_context_size: 20
+    question_suggester_context_size: 15
+
+    # Parallel execution settings
+    max_concurrent_agents: 4
+
+  # API keys (or set via GEMINI_API_KEY / OPENAI_API_KEY env vars)
+  gemini_api_key: null
+  gemini_model: "gemini-2.5-flash"  # Valid models: gemini-2.5-flash, gemini-2.5-flash-lite, gemini-2.5-pro...
+
+  openai_api_key: null
+  openai_model: "gpt-4o-mini"
+
+  # Initial context (pre-interview phase)
+  require_initial_context: true  # If true, will prompt to select context file before starting interview
+
+  # Triggering strategy (simplified - let LLM decide when to respond)
+  min_utterances_before_analysis: 30  # Minimum utterances before first analysis
+  utterances_between_analysis: 20     # Trigger after X new utterances
+  max_seconds_between_analysis: 40.0 # OR trigger after 20 seconds (whichever comes first)
+
+  # Context management
+  max_context_utterances: 10000    # Buffer size
+  context_utterances_to_send: 10000  # Sent to LLM
+
+  # Performance (tuned for Gemini free tier: 15 RPM limit)
+  max_concurrent_requests: 1    # Only 1 at a time to avoid rate limits
+  min_seconds_between_requests: 4.0  # Minimum 4 seconds between requests for rate limiting
+  request_timeout_seconds: 10.0
+
+  # Output
+  show_in_console: true
+  console_color: "magenta"
+  save_to_file: true
+  analysis_log_path: "output/analysis/analysis_{timestamp}.jsonl"
+
+output:
+  console:
+    enabled: true
+    show_timestamps: true
+    color_by_source: false      # Single source (aggregate device)
+    audio_color: "cyan"         # Color for transcriptions
+
+  text_file:
+    enabled: true
+    path: "output/transcripts/transcript_{timestamp}.txt"
+    append_mode: true
+
+  structured_log:
+    enabled: true
+    path: "output/logs/transcript_{timestamp}.jsonl"
+    format: "jsonl"             # or "json"
+
+app:
+  log_level: "INFO"
+  log_file_path: "output/logs/app_{timestamp}.jsonl"  # Set to null to disable file logging
+  graceful_shutdown_timeout: 5.0
+
+service:
+  host: "0.0.0.0"
+  port: 8000
+  max_sessions: 10
+  session_timeout_seconds: 3600.0
+
+  # Authentication configuration
+  auth:
+    enabled: true  # Set to true to require API key authentication
+    # api_keys: []
+    # Example API keys configuration:
+    # api_keys:
+    #   - key: "sk-your-api-key-here"
+    #     name: "production-client"
+    #     permissions:
+    #       - "manage_users"
+    #       - "manage_context"
+    #     rate_limit: 100  # requests per minute
+
+  # Supabase configuration
+  supabase:
+    enabled: true
+    url: "http://localhost:54321"
+    key: ""  # Set via SUPABASE_KEY env var
+    service_role_key: null  # Set via SUPABASE_SERVICE_ROLE_KEY env var for admin operations

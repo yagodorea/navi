@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>Navi - Preparation</title>
+  <link rel="stylesheet" href="analysis.css">
+</head>
+<body>
+  <div class="drag-region"></div>
+  <div class="container">
+    <h1>Interview Preparation</h1>
+
+    <div class="section starter-questions">
+      <h2>Starter Questions</h2>
+      <div id="starter-questions" class="content"></div>
+    </div>
+
+    <div class="section listen-for">
+      <h2>Listen For</h2>
+      <ul id="listen-for" class="content"></ul>
+    </div>
+
+    <div class="section notes">
+      <h2>Notes</h2>
+      <p id="notes" class="content"></p>
+    </div>
+
+    <div class="form-group">
+      <label for="audio-device">Audio Input Device</label>
+      <select id="audio-device">
+        <option value="">Loading devices...</option>
+      </select>
+    </div>
+
+    <button id="start-btn" disabled>Start Interview</button>
+  </div>
+
+  <script src="analysis.js"></script>
+</body>
+</html>

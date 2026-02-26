@@ -1,0 +1,31 @@
+{
+  "name": "navi",
+  "version": "1.0.0",
+  "description": "Navi - Interview Copilot",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "dev:test": "NODE_ENV=development TEST_MODE=true electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:40170/git/yagodorea/experiment-electron"
+  },
+  "keywords": [
+    "electron",
+    "mac",
+    "desktop",
+    "app"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.6",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

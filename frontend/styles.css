@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.panel {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 12px 16px;
+  border-radius: 8px;
+  max-width: 350px;
+  max-height: 40%;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.panel.visible {
+  opacity: 1;
+}
+
+.panel:empty {
+  display: none;
+}
+
+/* Topics: upper left, blue */
+.topics {
+  top: 50px;
+  left: 100px;
+  color: #4da6ff;
+}
+
+.topics .label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #80bfff;
+}
+
+.topics ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.topics li {
+  margin-bottom: 4px;
+}
+
+/* Signals: upper right */
+.signals {
+  top: 50px;
+  right: 100px;
+  color: #ffffff;
+}
+
+.signals .section {
+  margin-bottom: 12px;
+}
+
+.signals .section:last-child {
+  margin-bottom: 0;
+}
+
+.signals .label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.signals .label.positive {
+  color: #4ade80;
+}
+
+.signals .label.negative {
+  color: #f87171;
+}
+
+.signals .label.inconsistencies {
+  color: #f87171;
+}
+
+.signals ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.signals li {
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.signals li.positive {
+  color: #4ade80;
+}
+
+.signals li.negative {
+  color: #f87171;
+}
+
+.signals li.inconsistency {
+  color: #f87171;
+}
+
+/* Suggested questions: bottom left, yellow */
+.questions {
+  bottom: 150px;
+  left: 100px;
+  color: #fbbf24;
+}
+
+.questions .label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fcd34d;
+}
+
+.questions ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.questions li {
+  margin-bottom: 6px;
+}
+
+/* Transcription: bottom right */
+.transcription {
+  bottom: 150px;
+  right: 100px;
+  color: #ffffff;
+  max-width: 400px;
+}
+
+.transcription-line {
+  margin-bottom: 8px;
+}
+
+.transcription-line:last-child {
+  margin-bottom: 0;
+}
+
+.transcription-line.older {
+  opacity: 0.5;
+}
+
+.transcription-line.latest {
+  opacity: 1;
+}
+
+/* System message: bottom middle, black and white */
+.system-message {
+  bottom: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #000000;
+  font-weight: 500;
+  text-align: center;
+  max-width: 500px;
+}
